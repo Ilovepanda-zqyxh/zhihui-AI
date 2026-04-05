@@ -1,0 +1,1582 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #165dff;
+  --primary-hover: #4080ff;
+  --primary-light: #e8f3ff;
+  --primary-dark: #0e4fd9;
+  --success: #00b42a;
+  --success-light: #e8ffea;
+  --warning: #ff7d00;
+  --warning-light: #fff7e8;
+  --danger: #f53f3f;
+  --danger-light: #ffece8;
+  --text-primary: #1d2129;
+  --text-secondary: #4e5969;
+  --text-muted: #86909c;
+  --text-disabled: #c9cdd4;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f7f8fa;
+  --bg-tertiary: #f2f3f5;
+  --border: #e5e6eb;
+  --border-light: #f0f0f0;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.16);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+  --transition-fast: 150ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 300ms ease;
+  --transition-bounce: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --gradient-bg: linear-gradient(135deg, #f7f8fa 0%, #ffffff 100%);
+  --gradient-card: linear-gradient(135deg, #ffffff 0%, #f7f8fa 100%);
+}
+
+.dark {
+  --primary: #3c7eff;
+  --primary-hover: #5c94ff;
+  --primary-light: rgba(60, 126, 255, 0.15);
+  --primary-dark: #2b5fd9;
+  --success: #36ad6a;
+  --success-light: rgba(54, 173, 106, 0.15);
+  --warning: #ff9a3c;
+  --warning-light: rgba(255, 154, 60, 0.15);
+  --danger: #f76969;
+  --danger-light: rgba(247, 105, 105, 0.15);
+  --text-primary: #e5e6eb;
+  --text-secondary: #a9aeb8;
+  --text-muted: #6b7280;
+  --text-disabled: #4e5969;
+  --bg-primary: #1d2129;
+  --bg-secondary: #141414;
+  --bg-tertiary: #0d0d0d;
+  --border: #3d4450;
+  --border-light: #2e333d;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.5);
+  --gradient-bg: linear-gradient(135deg, #141414 0%, #1d2129 100%);
+  --gradient-card: linear-gradient(135deg, #1d2129 0%, #23272f 100%);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 999;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#app {
+  transition: background-color 0.3s ease;
+}
+
+.card,
+.page-container,
+.page-header {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none !important;
+  mix-blend-mode: normal;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.card {
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 24px;
+  transition: all var(--transition-normal);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  border: none;
+  transition: all var(--transition-fast);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(22, 93, 255, 0.3);
+}
+
+.btn-secondary {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #cb2634;
+}
+
+.btn-success {
+  background: var(--success);
+  color: white;
+}
+
+.btn-success:hover {
+  background: #009a23;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.form-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: var(--radius-full);
+}
+
+.badge-primary {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.badge-success {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.badge-warning {
+  background: var(--warning-light);
+  color: var(--warning);
+}
+
+.badge-danger {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.empty-state-icon {
+  font-size: 48px;
+  color: var(--text-disabled);
+  margin-bottom: 16px;
+}
+
+.empty-state-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.empty-state-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--bg-secondary) 50%, var(--bg-tertiary) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* ========== 动画关键帧 ========== */
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  70% {
+    transform: scale(0.9);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(22, 93, 255, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(22, 93, 255, 0.4);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bounce {
+
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(-15px);
+  }
+
+  60% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-5px);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes heartbeat {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  14% {
+    transform: scale(1.1);
+  }
+
+  28% {
+    transform: scale(1);
+  }
+
+  42% {
+    transform: scale(1.1);
+  }
+
+  70% {
+    transform: scale(1);
+  }
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ========== 动画工具类 ========== */
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.animate-fadeInDown {
+  animation: fadeInDown 0.5s ease forwards;
+}
+
+.animate-fadeInLeft {
+  animation: fadeInLeft 0.5s ease forwards;
+}
+
+.animate-fadeInRight {
+  animation: fadeInRight 0.5s ease forwards;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.4s ease forwards;
+}
+
+.animate-bounceIn {
+  animation: bounceIn 0.6s ease forwards;
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-rotate {
+  animation: rotate 1s linear infinite;
+}
+
+.animate-bounce {
+  animation: bounce 1s ease infinite;
+}
+
+.animate-shake {
+  animation: shake 0.5s ease;
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* 延迟动画 */
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+.delay-600 {
+  animation-delay: 600ms;
+}
+
+.delay-700 {
+  animation-delay: 700ms;
+}
+
+.delay-800 {
+  animation-delay: 800ms;
+}
+
+/* 持续时间 */
+.duration-fast {
+  animation-duration: 200ms;
+}
+
+.duration-normal {
+  animation-duration: 400ms;
+}
+
+.duration-slow {
+  animation-duration: 600ms;
+}
+
+/* 初始隐藏（配合动画使用） */
+.animate-on-enter {
+  opacity: 0;
+}
+
+/* 渐变背景动画 */
+.gradient-bg {
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+}
+
+.gradient-bg-primary {
+  background: linear-gradient(-45deg, var(--primary), #6366f1, #8b5cf6, var(--primary-dark));
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease infinite;
+}
+
+/* 悬停效果 */
+.hover-lift {
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.hover-scale {
+  transition: transform var(--transition-fast);
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+.hover-glow {
+  transition: box-shadow var(--transition-normal);
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px rgba(22, 93, 255, 0.3);
+}
+
+/* 涟漪效果 */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.ripple:active::after {
+  width: 200%;
+  height: 200%;
+}
+
+/* 闪光效果 */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer 2s infinite;
+}
+
+/* ========== Vue 过渡动画 ========== */
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity var(--transition-normal);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-up-enter-active,
+.slide-up-leave-active {
+  transition: all var(--transition-normal);
+}
+
+.slide-up-enter-from,
+.slide-up-leave-to {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.slide-down-enter-active,
+.slide-down-leave-active {
+  transition: all var(--transition-normal);
+}
+
+.slide-down-enter-from,
+.slide-down-leave-to {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.slide-left-enter-active,
+.slide-left-leave-active {
+  transition: all var(--transition-normal);
+}
+
+.slide-left-enter-from,
+.slide-left-leave-to {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.slide-right-enter-active,
+.slide-right-leave-active {
+  transition: all var(--transition-normal);
+}
+
+.slide-right-enter-from,
+.slide-right-leave-to {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.scale-enter-active,
+.scale-leave-active {
+  transition: all var(--transition-normal);
+}
+
+.scale-enter-from,
+.scale-leave-to {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.bounce-enter-active {
+  animation: bounceIn 0.5s ease;
+}
+
+.bounce-leave-active {
+  animation: bounceIn 0.3s ease reverse;
+}
+
+/* 列表动画 */
+.list-enter-active,
+.list-leave-active {
+  transition: all var(--transition-normal);
+}
+
+.list-enter-from,
+.list-leave-to {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+.list-move {
+  transition: transform var(--transition-normal);
+}
+
+/* ========== 响应式 ========== */
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: 16px;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+}
+
+/* ========== Arco Design 覆盖 ========== */
+
+:deep(.arco-btn-primary) {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  border: none;
+  transition: all var(--transition-fast);
+}
+
+:deep(.arco-btn-primary:hover) {
+  background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(22, 93, 255, 0.3);
+}
+
+:deep(.arco-card) {
+  border-radius: var(--radius-lg);
+  border: none;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
+
+:deep(.arco-card:hover) {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+:deep(.arco-input),
+:deep(.arco-textarea),
+:deep(.arco-select .arco-select-view) {
+  border-radius: var(--radius-md);
+  border-color: var(--border);
+  transition: all var(--transition-fast);
+}
+
+:deep(.arco-input:focus),
+:deep(.arco-textarea:focus),
+:deep(.arco-select.arco-select-focused .arco-select-view) {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(22, 93, 255, 0.1);
+}
+
+:deep(.arco-table) {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+:deep(.arco-table-th) {
+  background: var(--bg-secondary);
+  font-weight: 600;
+}
+
+:deep(.arco-table-tr:hover .arco-table-td) {
+  background: var(--bg-secondary);
+}
+
+:deep(.arco-modal) {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+:deep(.arco-modal-header) {
+  border-bottom: 1px solid var(--border-light);
+}
+
+:deep(.arco-pagination-item-active) {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+:deep(.arco-menu-horizontal .arco-menu-item) {
+  transition: all var(--transition-fast);
+}
+
+:deep(.arco-menu-horizontal .arco-menu-item:hover) {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+:deep(.arco-dropdown-option) {
+  transition: all var(--transition-fast);
+}
+
+:deep(.arco-dropdown-option:hover) {
+  background: var(--bg-secondary);
+}
+
+:deep(.arco-tag) {
+  transition: all var(--transition-fast);
+}
+
+:deep(.arco-tag:hover) {
+  transform: scale(1.05);
+}
+
+:deep(.arco-avatar) {
+  transition: all var(--transition-fast);
+}
+
+:deep(.arco-avatar:hover) {
+  transform: scale(1.1);
+}
+
+:deep(.arco-switch) {
+  transition: all var(--transition-fast);
+}
+
+:deep(.arco-checkbox-hover:hover::before),
+:deep(.arco-radio-hover:hover::before) {
+  transition: all var(--transition-fast);
+}
+
+/* ========== 暗黑模式增强 ========== */
+
+.dark body {
+  background: var(--bg-secondary);
+}
+
+.dark .card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+}
+
+.dark .page-header h1 {
+  color: var(--text-primary);
+}
+
+.dark :deep(.arco-card) {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+}
+
+/* ========== 输入框暗黑模式 ========== */
+
+.dark :deep(.arco-input-wrapper),
+.dark :deep(.arco-input),
+.dark :deep(.arco-textarea-wrapper),
+.dark :deep(.arco-textarea),
+.dark :deep(.arco-select .arco-select-view),
+.dark :deep(.arco-input-number),
+.dark :deep(.arco-input-number .arco-input-inner-wrapper) {
+  background: var(--bg-tertiary) !important;
+  border-color: var(--border) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark :deep(.arco-input-wrapper:hover),
+.dark :deep(.arco-input:hover),
+.dark :deep(.arco-textarea-wrapper:hover),
+.dark :deep(.arco-textarea:hover),
+.dark :deep(.arco-select .arco-select-view:hover),
+.dark :deep(.arco-input-number:hover) {
+  border-color: var(--primary) !important;
+}
+
+.dark :deep(.arco-input-wrapper:focus),
+.dark :deep(.arco-input:focus),
+.dark :deep(.arco-textarea-wrapper:focus),
+.dark :deep(.arco-textarea:focus),
+.dark :deep(.arco-select.arco-select-focused .arco-select-view),
+.dark :deep(.arco-input-number:focus-within) {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(60, 126, 255, 0.2) !important;
+}
+
+.dark :deep(.arco-input::placeholder),
+.dark :deep(.arco-textarea::placeholder) {
+  color: var(--text-muted) !important;
+}
+
+.dark :deep(.arco-input-inner-wrapper) {
+  background: transparent !important;
+}
+
+.dark :deep(.arco-input-group .arco-input-group-addon) {
+  background: var(--bg-secondary) !important;
+  border-color: var(--border) !important;
+  color: var(--text-secondary) !important;
+}
+
+.dark :deep(.arco-input-search .arco-input-append) {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+.dark :deep(.arco-input-search .arco-input-append .arco-btn) {
+  color: #fff !important;
+}
+
+.dark :deep(.arco-input-password-eye-icon) {
+  color: var(--text-muted) !important;
+}
+
+.dark :deep(.arco-input-password-eye-icon:hover) {
+  color: var(--text-secondary) !important;
+}
+
+.dark :deep(.arco-textarea) {
+  background: var(--bg-tertiary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Select 下拉框 */
+.dark :deep(.arco-select-dropdown) {
+  background: var(--bg-primary) !important;
+  border: 1px solid var(--border-light) !important;
+}
+
+.dark :deep(.arco-select-option) {
+  color: var(--text-primary) !important;
+}
+
+.dark :deep(.arco-select-option:hover) {
+  background: var(--bg-secondary) !important;
+}
+
+.dark :deep(.arco-select-option-selected) {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+}
+
+.dark :deep(.arco-select-option-disabled) {
+  color: var(--text-disabled) !important;
+}
+
+.dark :deep(.arco-select .arco-select-view-value-text),
+.dark :deep(.arco-select .arco-select-view-value) {
+  color: var(--text-primary) !important;
+}
+
+.dark :deep(.arco-select .arco-select-view-suffix .arco-select-view-icon) {
+  color: var(--text-muted) !important;
+}
+
+.dark :deep(.arco-select .arco-select-view-clear-btn) {
+  color: var(--text-muted) !important;
+}
+
+.dark :deep(.arco-select .arco-select-view-clear-btn:hover) {
+  color: var(--text-secondary) !important;
+}
+
+/* InputNumber 数字输入框 */
+.dark :deep(.arco-input-number-step-button) {
+  color: var(--text-secondary) !important;
+}
+
+.dark :deep(.arco-input-number-step-button:hover) {
+  color: var(--primary) !important;
+  background: var(--bg-secondary) !important;
+}
+
+/* AutoComplete 自动完成 */
+.dark :deep(.arco-auto-complete-popup) {
+  background: var(--bg-primary) !important;
+  border: 1px solid var(--border-light) !important;
+}
+
+.dark :deep(.arco-auto-complete-option) {
+  color: var(--text-primary) !important;
+}
+
+.dark :deep(.arco-auto-complete-option:hover) {
+  background: var(--bg-secondary) !important;
+}
+
+/* Cascader 级联选择 */
+.dark :deep(.arco-cascader-dropdown) {
+  background: var(--bg-primary) !important;
+  border: 1px solid var(--border-light) !important;
+}
+
+.dark :deep(.arco-cascader-option) {
+  color: var(--text-primary) !important;
+}
+
+.dark :deep(.arco-cascader-option:hover) {
+  background: var(--bg-secondary) !important;
+}
+
+.dark :deep(.arco-cascader-option-active) {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+}
+
+/* Transfer 穿梭框 */
+.dark :deep(.arco-transfer) {
+  border-color: var(--border-light) !important;
+}
+
+.dark :deep(.arco-transfer-view) {
+  background: var(--bg-tertiary) !important;
+  border-color: var(--border) !important;
+}
+
+.dark :deep(.arco-transfer-view-title) {
+  background: var(--bg-secondary) !important;
+  border-color: var(--border-light) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark :deep(.arco-transfer-view-item) {
+  color: var(--text-primary) !important;
+}
+
+.dark :deep(.arco-transfer-view-item:hover) {
+  background: var(--bg-secondary) !important;
+}
+
+/* TimePicker 时间选择器 */
+.dark :deep(.arco-timepicker-container) {
+  background: var(--bg-primary) !important;
+  border: 1px solid var(--border-light) !important;
+}
+
+.dark :deep(.arco-timepicker-list-wrapper) {
+  background: var(--bg-primary) !important;
+}
+
+.dark :deep(.arco-timepicker-cell) {
+  color: var(--text-primary) !important;
+}
+
+.dark :deep(.arco-timepicker-cell:hover) {
+  background: var(--bg-secondary) !important;
+}
+
+.dark :deep(.arco-timepicker-cell-selected) {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+}
+
+/* Upload 上传 */
+.dark :deep(.arco-upload-drag) {
+  background: var(--bg-tertiary) !important;
+  border-color: var(--border) !important;
+}
+
+.dark :deep(.arco-upload-drag:hover) {
+  border-color: var(--primary) !important;
+}
+
+.dark :deep(.arco-upload-drag-icon) {
+  color: var(--text-muted) !important;
+}
+
+.dark :deep(.arco-upload-drag-text) {
+  color: var(--text-primary) !important;
+}
+
+.dark :deep(.arco-upload-drag-hint) {
+  color: var(--text-muted) !important;
+}
+
+.dark :deep(.arco-upload-list-item) {
+  background: var(--bg-secondary) !important;
+  border-color: var(--border-light) !important;
+}
+
+.dark :deep(.arco-upload-list-item-name) {
+  color: var(--text-primary) !important;
+}
+
+/* Form 表单 */
+.dark :deep(.arco-form-label-item > label) {
+  color: var(--text-primary) !important;
+}
+
+.dark :deep(.arco-form-item-message) {
+  color: var(--danger) !important;
+}
+
+.dark :deep(.arco-form-item-extra) {
+  color: var(--text-muted) !important;
+}
+
+/* Rate 评分 */
+.dark :deep(.arco-rate-character) {
+  color: var(--border) !important;
+}
+
+.dark :deep(.arco-rate-character-scale) {
+  color: var(--warning) !important;
+}
+
+/* Slider 滑动条 */
+.dark :deep(.arco-slider-road) {
+  background: var(--bg-tertiary) !important;
+}
+
+.dark :deep(.arco-slider-bar) {
+  background: var(--primary) !important;
+}
+
+.dark :deep(.arco-slider-btn) {
+  border-color: var(--primary) !important;
+}
+
+/* Mentions 提及 */
+.dark :deep(.arco-mentions-dropdown) {
+  background: var(--bg-primary) !important;
+  border: 1px solid var(--border-light) !important;
+}
+
+.dark :deep(.arco-mentions-option) {
+  color: var(--text-primary) !important;
+}
+
+.dark :deep(.arco-mentions-option:hover) {
+  background: var(--bg-secondary) !important;
+}
+
+/* ========== 原有暗黑模式样式 ========== */
+
+.dark :deep(.arco-table) {
+  background: var(--bg-primary);
+}
+
+.dark :deep(.arco-table-th) {
+  background: var(--bg-secondary);
+}
+
+.dark :deep(.arco-table-td) {
+  border-color: var(--border-light);
+}
+
+.dark :deep(.arco-table-tr:hover .arco-table-td) {
+  background: var(--bg-secondary);
+}
+
+.dark :deep(.arco-modal) {
+  background: var(--bg-primary);
+}
+
+.dark :deep(.arco-modal-header) {
+  border-color: var(--border-light);
+}
+
+.dark :deep(.arco-modal-body) {
+  background: var(--bg-primary);
+}
+
+.dark :deep(.arco-modal-footer) {
+  border-color: var(--border-light);
+}
+
+.dark :deep(.arco-dropdown-menu) {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+}
+
+.dark :deep(.arco-dropdown-option:hover) {
+  background: var(--bg-secondary);
+}
+
+.dark :deep(.arco-menu) {
+  background: transparent;
+}
+
+.dark :deep(.arco-menu-item) {
+  color: var(--text-secondary);
+}
+
+.dark :deep(.arco-menu-item:hover),
+.dark :deep(.arco-menu-item.arco-menu-selected) {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.dark :deep(.arco-btn-secondary) {
+  background: var(--bg-secondary);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.dark :deep(.arco-btn-secondary:hover) {
+  background: var(--bg-tertiary);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.dark :deep(.arco-tag) {
+  background: var(--bg-secondary);
+  border-color: var(--border);
+}
+
+.dark :deep(.arco-pagination-item) {
+  background: var(--bg-primary);
+  border-color: var(--border);
+}
+
+.dark :deep(.arco-pagination-item:hover) {
+  border-color: var(--primary);
+}
+
+.dark :deep(.arco-pagination-item-active) {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.dark :deep(.arco-tabs-content) {
+  color: var(--text-primary);
+}
+
+.dark :deep(.arco-tabs-tab) {
+  color: var(--text-secondary);
+}
+
+.dark :deep(.arco-tabs-tab-active) {
+  color: var(--primary);
+}
+
+.dark :deep(.arco-divider) {
+  border-color: var(--border-light);
+}
+
+.dark :deep(.arco-empty-description) {
+  color: var(--text-muted);
+}
+
+.dark :deep(.arco-list-item) {
+  border-color: var(--border-light);
+}
+
+.dark :deep(.arco-spin) {
+  color: var(--primary);
+}
+
+.dark :deep(.arco-typography) {
+  color: var(--text-primary);
+}
+
+.dark :deep(.arco-typography-secondary) {
+  color: var(--text-secondary);
+}
+
+.dark :deep(.arco-skeleton-line-row) {
+  background: var(--bg-secondary);
+}
+
+.dark :deep(.arco-form-label-item > label) {
+  color: var(--text-primary);
+}
+
+.dark :deep(.arco-picker) {
+  background: var(--bg-tertiary);
+  border-color: var(--border);
+}
+
+.dark :deep(.arco-picker:hover) {
+  border-color: var(--primary);
+}
+
+.dark :deep(.arco-picker-panel) {
+  background: var(--bg-primary);
+  border-color: var(--border-light);
+}
+
+.dark :deep(.arco-picker-header) {
+  border-color: var(--border-light);
+}
+
+.dark :deep(.arco-picker-body) {
+  color: var(--text-primary);
+}
+
+.dark :deep(.arco-tooltip-content) {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.dark :deep(.arco-message) {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+}
+
+.dark :deep(.arco-notification) {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+}
+
+.dark :deep(.arco-drawer) {
+  background: var(--bg-primary);
+}
+
+.dark :deep(.arco-drawer-header) {
+  border-color: var(--border-light);
+}
+
+.dark :deep(.arco-drawer-footer) {
+  border-color: var(--border-light);
+}
+
+.dark :deep(.arco-popover-content) {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+}
+
+.dark :deep(.arco-progress-line-bar) {
+  background: var(--bg-secondary);
+}
+
+.dark :deep(.arco-slider-road) {
+  background: var(--bg-secondary);
+}
+
+.dark :deep(.arco-switch-checked) {
+  background: var(--primary);
+}
+
+.dark :deep(.arco-checkbox-mask),
+.dark :deep(.arco-radio-mask) {
+  background: var(--bg-tertiary);
+  border-color: var(--border);
+}
+
+.dark :deep(.arco-checkbox-checked .arco-checkbox-mask),
+.dark :deep(.arco-radio-checked .arco-radio-mask) {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.dark :deep(.arco-steps-item-title) {
+  color: var(--text-secondary);
+}
+
+.dark :deep(.arco-steps-item-process .arco-steps-item-title) {
+  color: var(--text-primary);
+}
+
+.dark :deep(.arco-timeline-item-content) {
+  color: var(--text-primary);
+}
+
+.dark :deep(.arco-descriptions-item-label) {
+  color: var(--text-secondary);
+}
+
+.dark :deep(.arco-descriptions-item-value) {
+  color: var(--text-primary);
+}
+
+.dark :deep(.arco-result-title) {
+  color: var(--text-primary);
+}
+
+.dark :deep(.arco-result-subtitle) {
+  color: var(--text-secondary);
+}
+
+.dark :deep(.arco-alert) {
+  background: var(--bg-secondary);
+}
+
+.dark :deep(.arco-collapse-item) {
+  border-color: var(--border-light);
+}
+
+.dark :deep(.arco-collapse-item-header) {
+  background: var(--bg-primary);
+}
+
+.dark :deep(.arco-collapse-item-content) {
+  background: var(--bg-secondary);
+}
+
+.dark :deep(.arco-tree-node-title) {
+  color: var(--text-primary);
+}
+
+.dark :deep(.arco-tree-node-selected .arco-tree-node-title) {
+  background: var(--primary-light);
+}
+
+.dark :deep(.arco-breadcrumb-item) {
+  color: var(--text-secondary);
+}
+
+.dark :deep(.arco-breadcrumb-item:last-child) {
+  color: var(--text-primary);
+}
+
+.dark :deep(.arco-link) {
+  color: var(--primary);
+}
+
+.dark :deep(.arco-link:hover) {
+  color: var(--primary-hover);
+}
+
+.dark :deep(.arco-statistic-title) {
+  color: var(--text-secondary);
+}
+
+.dark :deep(.arco-statistic-value) {
+  color: var(--text-primary);
+}
+
+.dark :deep(.arco-avatar-group .arco-avatar) {
+  border-color: var(--bg-primary);
+}
+
+.dark :deep(.arco-badge-number) {
+  background: var(--danger);
+}
+
+.dark :deep(.arco-badge-dot) {
+  background: var(--danger);
+}
